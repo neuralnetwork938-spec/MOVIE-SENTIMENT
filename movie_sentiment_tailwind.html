@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Sentiment Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#111827",
+            brand: "#6366f1",
+            positive: "#16a34a",
+            negative: "#e11d48"
+          },
+          boxShadow: {
+            soft: "0 18px 50px rgba(15, 23, 42, .08)"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <header class="border-b border-slate-200 bg-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-lg text-white">🎬</span>
+        <span>
+          <span class="block text-base font-bold tracking-tight text-slate-900">CineSentiment</span>
+          <span class="block text-xs text-slate-500">Movie review intelligence</span>
+        </span>
+      </a>
+      <div class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+        <a href="#analyzer" class="transition hover:text-indigo-600">Analyzer</a>
+        <a href="#how-it-works" class="transition hover:text-indigo-600">How it works</a>
+        <a href="#about" class="transition hover:text-indigo-600">About</a>
+      </div>
+      <a href="#analyzer" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Try analyzer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative overflow-hidden bg-slate-950">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 20%, #818cf8 0, transparent 28%), radial-gradient(circle at 85% 70%, #38bdf8 0, transparent 25%);"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-28">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-300/30 bg-indigo-400/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span> AI-powered NLP project
+          </span>
+          <h1 class="mt-6 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Understand the <span class="text-indigo-300">feeling</span> behind every movie review.
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+            Explore a neural-network-based sentiment analysis experience. Enter a movie review and see whether its tone is positive or negative.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href="#analyzer" class="rounded-xl bg-indigo-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-400">Analyze a review <span aria-hidden="true">→</span></a>
+            <a href="#how-it-works" class="rounded-xl border border-white/20 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">Explore the process</a>
+          </div>
+          <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 text-sm text-slate-300">
+            <div><span class="block text-2xl font-bold text-white">IMDb</span><span>Dataset focus</span></div>
+            <div><span class="block text-2xl font-bold text-white">NLP</span><span>Text processing</span></div>
+            <div><span class="block text-2xl font-bold text-white">2 classes</span><span>Positive / Negative</span></div>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl backdrop-blur sm:p-7">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-semibold text-white">Sentiment overview</p>
+              <p class="mt-1 text-xs text-slate-400">Illustrative project preview</p>
+            </div>
+            <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Binary classification</span>
+          </div>
+          <div class="mt-7 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/10 p-5">
+              <div class="text-3xl">😊</div><p class="mt-3 text-2xl font-bold text-white">Positive</p><p class="mt-1 text-sm text-slate-400">Favourable opinion</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-5">
+              <div class="text-3xl">🙁</div><p class="mt-3 text-2xl font-bold text-white">Negative</p><p class="mt-1 text-sm text-slate-400">Unfavourable opinion</p>
+            </div>
+          </div>
+          <div class="mt-5 rounded-2xl bg-slate-900/80 p-5">
+            <div class="flex items-center justify-between text-sm"><span class="font-medium text-slate-300">Review text</span><span class="text-xs text-slate-500">Sample</span></div>
+            <p class="mt-3 leading-7 text-slate-200">“A beautifully made film with excellent performances and a story that stayed with me.”</p>
+            <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+              <span class="text-sm text-slate-400">Example interpretation</span>
+              <span class="rounded-full bg-emerald-400/10 px-3 py-1.5 text-sm font-semibold text-emerald-300">Positive tone</span>
+            </div>
+          </div>
+          <p class="mt-4 text-center text-xs text-slate-500">Preview only — connect your trained model for real predictions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analyzer" class="mx-auto max-w-5xl px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Try it out</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Movie review analyzer</h2>
+        <p class="mt-4 leading-7 text-slate-600">Paste a review below to see a demo sentiment result. This front-end demo uses simple sample keyword logic; it is not connected to the trained neural network.</p>
+      </div>
+      <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-9">
+        <label for="review" class="block text-sm font-semibold text-slate-800">Your movie review</label>
+        <textarea id="review" rows="6" placeholder="Type or paste a movie review here..." class="mt-3 w-full resize-y rounded-2xl border border-slate-300 bg-slate-50 px-4 py-4 leading-7 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"></textarea>
+        <div class="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <p id="char-count" class="text-xs text-slate-500">0 characters</p>
+          <div class="flex flex-wrap gap-3">
+            <button id="clear-btn" type="button" class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Clear</button>
+            <button id="analyze-btn" type="button" class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">Analyze sentiment</button>
+          </div>
+        </div>
+        <div id="result" class="mt-6 hidden rounded-2xl border p-5" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-slate-500">Demo prediction</p><p id="result-label" class="mt-1 text-2xl font-bold"></p></div>
+            <span id="result-icon" class="text-4xl"></span>
+          </div>
+          <p id="result-note" class="mt-3 text-sm leading-6"></p>
+          <p class="mt-3 text-xs text-slate-500">For actual model output, send the review to your Python / TensorFlow or PyTorch prediction API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">The workflow</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">From review text to sentiment</h2>
+          <p class="mt-4 leading-7 text-slate-600">The project pipeline follows the core stages of an NLP classification workflow.</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-soft"><span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 font-bold text-indigo-700">01</span><h3 class="mt-5 font-bold text-slate-900">Review input</h3><p class="mt-2 text-sm leading-6 text-slate-600">Collect written movie reviews from users or the IMDb dataset.</p></article>
+          <article class="rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-soft"><span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 font-bold text-indigo-700">02</span><h3 class="mt-5 font-bold text-slate-900">Preprocessing</h3><p class="mt-2 text-sm leading-6 text-slate-600">Clean text, tokenize words, convert to sequences and apply padding.</p></article>
+          <article class="rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-soft"><span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 font-bold text-indigo-700">03</span><h3 class="mt-5 font-bold text-slate-900">Neural network</h3><p class="mt-2 text-sm leading-6 text-slate-600">Use learned word representations and sequence patterns to classify text.</p></article>
+          <article class="rounded-2xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:shadow-soft"><span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 font-bold text-indigo-700">04</span><h3 class="mt-5 font-bold text-slate-900">Prediction</h3><p class="mt-2 text-sm leading-6 text-slate-600">Return a positive or negative sentiment prediction for the review.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">About the project</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Movie Sentiment Analysis Using Neural Networks</h2>
+          <p class="mt-5 leading-8 text-slate-600">This project explores binary sentiment classification of English-language movie reviews using Natural Language Processing and neural networks. The IMDb Movie Reviews dataset provides the foundation for supervised learning and evaluation.</p>
+          <p class="mt-4 leading-8 text-slate-600">Model performance should be assessed using actual experiment results, including accuracy, precision, recall, F1-score and confusion-matrix analysis.</p>
+        </div>
+        <div class="rounded-3xl bg-slate-900 p-8 text-white">
+          <h3 class="text-xl font-bold">Project details</h3>
+          <dl class="mt-6 space-y-4 text-sm">
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-3"><dt class="text-slate-400">Project area</dt><dd class="text-right font-medium">AI / Machine Learning</dd></div>
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-3"><dt class="text-slate-400">Specialisation</dt><dd class="text-right font-medium">NLP & Neural Networks</dd></div>
+            <div class="flex justify-between gap-4 border-b border-white/10 pb-3"><dt class="text-slate-400">Dataset</dt><dd class="text-right font-medium">IMDb Movie Reviews</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-400">Output</dt><dd class="text-right font-medium">Positive / Negative</dd></div>
+          </dl>
+          <div class="mt-8 rounded-xl bg-white/5 p-4 text-sm leading-6 text-slate-300">Evaluation metrics: accuracy · precision · recall · F1-score</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <p>© <span id="year"></span> CineSentiment · Movie Sentiment Analysis Project</p>
+      <p>Built with HTML, Tailwind CSS and vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script>
+    const reviewInput = document.getElementById("review");
+    const charCount = document.getElementById("char-count");
+    const result = document.getElementById("result");
+    const positiveWords = ["good", "great", "excellent", "amazing", "love", "wonderful", "best", "beautiful", "enjoyed", "brilliant", "fantastic", "perfect", " entertaining"];
+    const negativeWords = ["bad", "worst", "boring", "awful", "terrible", "poor", "hate", "waste", " disappointing", "horrible", "weak", "unfortunately"];
+
+    reviewInput.addEventListener("input", () => {
+      charCount.textContent = `${reviewInput.value.length} characters`;
+    });
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      reviewInput.value = "";
+      charCount.textContent = "0 characters";
+      result.classList.add("hidden");
+      reviewInput.focus();
+    });
+
+    document.getElementById("analyze-btn").addEventListener("click", () => {
+      const text = reviewInput.value.trim().toLowerCase();
+      if (!text) {
+        reviewInput.focus();
+        reviewInput.classList.add("border-rose-400", "ring-4", "ring-rose-100");
+        setTimeout(() => reviewInput.classList.remove("border-rose-400", "ring-4", "ring-rose-100"), 1200);
+        return;
+      }
+
+      const words = text.match(/[a-z']+/g) || [];
+      let score = 0;
+      words.forEach(word => {
+        if (positiveWords.includes(word)) score++;
+        if (negativeWords.includes(word)) score--;
+      });
+
+      const isPositive = score >= 0;
+      result.classList.remove("hidden", "border-emerald-200", "bg-emerald-50", "border-rose-200", "bg-rose-50");
+      result.classList.add(isPositive ? "border-emerald-200" : "border-rose-200", isPositive ? "bg-emerald-50" : "bg-rose-50");
+      document.getElementById("result-label").textContent = isPositive ? "Positive sentiment" : "Negative sentiment";
+      document.getElementById("result-label").className = `mt-1 text-2xl font-bold ${isPositive ? "text-emerald-700" : "text-rose-700"}`;
+      document.getElementById("result-icon").textContent = isPositive ? "😊" : "🙁";
+      document.getElementById("result-note").textContent = `The simple demo keyword check found a ${isPositive ? "more positive" : "more negative"} tone (score: ${score}). This is only a UI demonstration, not a neural-network prediction.`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
